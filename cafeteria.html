@@ -4,71 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CAFETERÍA | XDR PEDIDOS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Creepster&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
         :root {
             --neon-red: #ff003c;
-            --neon-blue: #00f0ff; 
+            --neon-blue: #00f0ff;
             --neon-green: #39ff14;
-            --neon-purple: #bc13fe; 
+            --neon-purple: #bc13fe;
             --neon-orange: #ff6a00;
-            --bg-dark: #050505; 
-            --card-bg: #111; 
-            --panel-bg: #0a0a0a;
+            --bg-dark: #050810;
+            --card-bg: #0d1a14;
+            --panel-bg: #081210;
+            /* Colores navideños */
+            --xmas-red: #d62828;
+            --xmas-red-glow: #ff2d55;
+            --xmas-green: #0a6b3b;
+            --xmas-green-neon: #00ff7f;
+            --xmas-gold: #ffd700;
+            --xmas-gold-glow: #ffae00;
+            --xmas-blue: #1a2a5e;
+            --xmas-snow: #e8f4f8;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: #fff; 
+            background: radial-gradient(ellipse at top, #0a1a2e 0%, #050810 40%, #02040a 100%);
+            color: #fff;
             font-family: 'Rajdhani', sans-serif;
-            margin: 0; 
-            padding-bottom: 80px; 
-            overflow-x: hidden; 
+            margin: 0;
+            padding-bottom: 80px;
+            overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
+            min-height: 100vh;
         }
 
-        /* --- EFECTO SCANLINES EN FONDO ABSOLUTO (YA NO PISA LAS IMÁGENES) --- */
-        body::before {
-            content: " ";
-            display: block; 
-            position: fixed; 
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
-            z-index: -3; /* Se envía al fondo del todo */
-            background-size: 100% 3px; 
-            pointer-events: none;
-            opacity: 0.6;
-        }
-
-        /* --- FONDO DEL MENÚ (SILUETAS EN VERDE Y AZUL COMPATIBLES) --- */
-        .menu-background-silhouettes {
+        /* --- FONDO NOCHE ESTRELLADA DE NAVIDAD --- */
+        .xmas-stars-bg {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -2;
-            opacity: 0.35; 
+            z-index: -3;
             pointer-events: none;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 80 80'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M10 25c0-4 3-7 7-7h16c4 0 7 3 7 7v2H10v-2zM8 31h34v2H8zm2 6h30c0 3-2 6-6 6H16c-4 0-6-3-6-6z' stroke='%2300f0ff' stroke-width='0.8'/><path d='M55 20l2 4h12l2-4M59 24l3 30h6l3-30M61 14l2 6h4l2-6' stroke='%2339ff14' stroke-width='0.8'/><path d='M65 14v-4h-3' stroke='%2339ff14' stroke-width='0.8'/><path d='M20 60h15l3 15H17l3-15zM22 60l-1-8M26 60V50M30 60V52M33 60l1-7' stroke='%2300f0ff' stroke-width='0.8'/></g></svg>");
+            background-image:
+                radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1.5px 1.5px at 50% 50%, rgba(255,215,0,0.5), transparent),
+                radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 90% 60%, rgba(0,240,255,0.5), transparent),
+                radial-gradient(1.5px 1.5px at 33% 80%, rgba(255,255,255,0.5), transparent),
+                radial-gradient(1px 1px at 15% 65%, rgba(255,215,0,0.4), transparent),
+                radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.6), transparent);
+            background-size: 100% 100%;
+            opacity: 0.7;
         }
 
-        /* --- SPLASH SCREEN CONTAINER (NARANJA, MORADO, ROJO) --- */
+        /* --- SCANLINES CYBERPUNK SUTILES --- */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+            z-index: -2;
+            background-size: 100% 3px;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* --- NIEVE CAYENDO --- */
+        .snowflakes {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            user-select: none;
+            pointer-events: none;
+            animation: snowFall linear infinite;
+            text-shadow: 0 0 4px rgba(255,255,255,0.8);
+            z-index: 1;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) translateX(40px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- MARCA DE AGUA DEL LOGO EN EL FONDO --- */
+        .marca-agua-fusion {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.1;
+            filter: drop-shadow(0 0 25px var(--xmas-green-neon)) drop-shadow(0 0 50px var(--xmas-red-glow));
+        }
+        .logo-fusion {
+            width: 440px; max-width: 80vw;
+        }
+
+        /* --- SPLASH SCREEN NAVIDAD --- */
         #splash-screen-xdr {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
-            background: #040206; 
+            background: radial-gradient(ellipse at center, #0a1a2e 0%, #040206 70%);
             z-index: 9999;
             display: flex; justify-content: center; align-items: center;
             overflow: hidden;
             transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        .fast-food-silhouettes-orange {
+        .xmas-silhouettes-bg {
             position: absolute;
             width: 100%; height: 100%;
-            opacity: 0.4;
+            opacity: 0.25;
             pointer-events: none;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 80 80'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M10 25c0-4 3-7 7-7h16c4 0 7 3 7 7v2H10v-2zM8 31h34v2H8zm2 6h30c0 3-2 6-6 6H16c-4 0-6-3-6-6z' stroke='%23ff6a00' stroke-width='0.8'/><path d='M55 20l2 4h12l2-4M59 24l3 30h6l3-30M61 14l2 6h4l2-6' stroke='%23ff003c' stroke-width='0.8'/><path d='M20 60h15l3 15H17l3-15zM22 60l-1-8M26 60V50M30 60V52M33 60l1-7' stroke='%23ff6a00' stroke-width='0.8'/></g></svg>");
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'><g fill='none' stroke-linecap='round' stroke-linejoin='round'><polygon points='50,20 60,45 40,45' stroke='%2300ff7f' stroke-width='0.8'/><polygon points='50,35 65,60 35,60' stroke='%2300ff7f' stroke-width='0.8'/><polygon points='50,50 70,75 30,75' stroke='%23ffd700' stroke-width='0.8'/><rect x='46' y='75' width='8' height='10' stroke='%23ff6a00' stroke-width='0.8'/><circle cx='50' cy='15' r='3' stroke='%23ffae00' stroke-width='0.6'/><polygon points='50,13 52,17 48,17' fill='%23ffd700' stroke='%23ffd700' stroke-width='0.3'/></g></svg>");
         }
 
         .logo-container-splash {
@@ -80,36 +138,22 @@
         .logo-neon-glow {
             max-width: 260px;
             width: 80vw;
-            filter: drop-shadow(0 0 15px var(--neon-purple)) drop-shadow(0 0 30px var(--neon-red));
+            filter: drop-shadow(0 0 15px var(--xmas-green-neon)) drop-shadow(0 0 30px var(--xmas-red-glow));
             animation: floatLogo 3s ease-in-out infinite;
         }
 
         .loading-bar-neon {
             width: 160px; height: 4px;
-            background: var(--neon-red);
+            background: var(--xmas-red-glow);
             margin: 30px auto 0;
-            box-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-purple);
+            box-shadow: 0 0 10px var(--xmas-red-glow), 0 0 20px var(--xmas-green-neon);
             position: relative; overflow: hidden;
             border-radius: 2px;
         }
-        
+
         .loading-bar-neon::after {
             content: ''; position: absolute; left: -50%; width: 50%; height: 100%;
-            background: var(--neon-orange); animation: loadingShift 1.5s infinite linear;
-        }
-
-        /* --- MARCA DE AGUA DEL LOGO EN EL FONDO --- */
-        .marca-agua-fusion {
-            position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.15;
-            filter: drop-shadow(0 0 25px var(--neon-blue)) drop-shadow(0 0 50px var(--neon-green));
-        }
-        .logo-fusion {
-            width: 440px; max-width: 80vw;
+            background: var(--xmas-gold-glow); animation: loadingShift 1.5s infinite linear;
         }
 
         @keyframes floatLogo {
@@ -120,151 +164,636 @@
             0% { left: -50%; } 100% { left: 100%; }
         }
 
-        /* --- BOTONES DE NAVEGACIÓN LEGIBLES Y LIMPIOS --- */
+        /* ===== LETRERO FELIZ NAVIDAD 2026 (GAMING + CYBERPUNK) ===== */
+        .xmas-banner {
+            position: relative;
+            width: 100%;
+            padding: 30px 15px 20px;
+            text-align: center;
+            background:
+                linear-gradient(180deg, rgba(10, 20, 46, 0.95) 0%, rgba(5, 8, 16, 0.85) 100%),
+                linear-gradient(90deg, rgba(214, 40, 40, 0.15) 0%, rgba(0, 255, 127, 0.15) 50%, rgba(255, 215, 0, 0.15) 100%);
+            border-bottom: 2px solid var(--xmas-gold);
+            box-shadow:
+                0 0 30px rgba(255, 215, 0, 0.3),
+                inset 0 0 40px rgba(0, 255, 127, 0.05);
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+        .xmas-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 18px,
+                rgba(0, 255, 127, 0.04) 18px,
+                rgba(0, 255, 127, 0.04) 19px
+            );
+            pointer-events: none;
+        }
+        .xmas-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.15), transparent);
+            animation: bannerScan 4s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes bannerScan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .banner-title {
+            position: relative;
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.8rem, 6vw, 3.8rem);
+            letter-spacing: 4px;
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px var(--xmas-red-glow),
+                0 0 20px var(--xmas-red-glow),
+                0 0 40px var(--xmas-red),
+                0 0 80px var(--xmas-red);
+            animation: neonFlicker 4s infinite alternate;
+        }
+        .banner-title .xmas-word {
+            display: inline-block;
+            background: linear-gradient(180deg, #fff 0%, var(--xmas-green-neon) 50%, var(--xmas-green) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px var(--xmas-green-neon)) drop-shadow(0 0 16px var(--xmas-green));
+            animation: greenPulse 2.5s ease-in-out infinite;
+        }
+        .banner-title .xmas-word-red {
+            display: inline-block;
+            background: linear-gradient(180deg, #fff 0%, var(--xmas-red-glow) 50%, var(--xmas-red) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px var(--xmas-red-glow)) drop-shadow(0 0 16px var(--xmas-red));
+            animation: redPulse 2.5s ease-in-out infinite;
+        }
+        .banner-title .xmas-year {
+            display: inline-block;
+            position: relative; /* Ancla los pseudo-elementos del glitch al año, no a todo el banner */
+            vertical-align: top;
+            margin-left: 10px;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--xmas-gold);
+            text-shadow:
+                0 0 5px var(--xmas-gold),
+                0 0 10px var(--xmas-gold-glow),
+                0 0 20px var(--xmas-gold-glow),
+                0 0 40px var(--xmas-orange);
+            animation: goldShine 3s ease-in-out infinite;
+        }
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow:
+                    0 0 5px #fff,
+                    0 0 10px var(--xmas-red-glow),
+                    0 0 20px var(--xmas-red-glow),
+                    0 0 40px var(--xmas-red),
+                    0 0 80px var(--xmas-red);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        @keyframes greenPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px var(--xmas-green-neon)) drop-shadow(0 0 16px var(--xmas-green)); }
+            50% { filter: drop-shadow(0 0 14px var(--xmas-green-neon)) drop-shadow(0 0 28px var(--xmas-green-neon)); }
+        }
+        @keyframes redPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px var(--xmas-red-glow)) drop-shadow(0 0 16px var(--xmas-red)); }
+            50% { filter: drop-shadow(0 0 14px var(--xmas-red-glow)) drop-shadow(0 0 28px var(--xmas-red-glow)); }
+        }
+        @keyframes goldShine {
+            0%, 100% {
+                text-shadow:
+                    0 0 5px var(--xmas-gold),
+                    0 0 10px var(--xmas-gold-glow),
+                    0 0 20px var(--xmas-gold-glow),
+                    0 0 40px var(--xmas-orange);
+            }
+            50% {
+                text-shadow:
+                    0 0 8px var(--xmas-gold),
+                    0 0 16px var(--xmas-gold-glow),
+                    0 0 32px var(--xmas-gold-glow),
+                    0 0 60px var(--xmas-orange);
+            }
+        }
+
+        /* Glitch effect para el año */
+        .banner-title .xmas-year::before,
+        .banner-title .xmas-year::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+        }
+        .banner-title .xmas-year::before {
+            left: 2px;
+            text-shadow: -1px 0 var(--xmas-green-neon);
+            clip-path: inset(0 0 60% 0);
+            animation: glitchTop 3s infinite linear alternate-reverse;
+        }
+        .banner-title .xmas-year::after {
+            left: -2px;
+            text-shadow: -1px 0 var(--xmas-red-glow);
+            clip-path: inset(60% 0 0 0);
+            animation: glitchBottom 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitchTop {
+            0% { clip-path: inset(0 0 60% 0); }
+            20% { clip-path: inset(0 0 70% 0); }
+            40% { clip-path: inset(10% 0 65% 0); }
+            60% { clip-path: inset(0 0 55% 0); }
+            80% { clip-path: inset(5% 0 70% 0); }
+            100% { clip-path: inset(0 0 60% 0); }
+        }
+        @keyframes glitchBottom {
+            0% { clip-path: inset(60% 0 0 0); }
+            20% { clip-path: inset(70% 0 0 0); }
+            40% { clip-path: inset(65% 0 5% 0); }
+            60% { clip-path: inset(55% 0 0 0); }
+            70% { clip-path: inset(75% 0 0 0); }
+            100% { clip-path: inset(60% 0 0 0); }
+        }
+
+        .banner-subtitle {
+            position: relative;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.7rem, 2vw, 1rem);
+            letter-spacing: 6px;
+            color: var(--xmas-gold);
+            margin-top: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Estrellas decorativas del banner */
+        .banner-decor {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            animation: decorSpin 4s linear infinite;
+            text-shadow: 0 0 10px currentColor;
+        }
+        .banner-decor.left { left: 8%; color: var(--xmas-green-neon); }
+        .banner-decor.right { right: 8%; color: var(--xmas-red-glow); animation-direction: reverse; }
+        @keyframes decorSpin {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* ===== ÁRBOL DE NAVIDAD ANIMADO (LADO IZQUIERDO) ===== */
+        .xmas-tree-column {
+            position: fixed;
+            top: 0; left: 0;
+            width: 200px;
+            height: 100vh;
+            z-index: 5;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 20px;
+        }
+        .xmas-tree-wrapper {
+            position: relative;
+            width: 180px;
+            height: 320px;
+            pointer-events: auto;
+        }
+
+        .xmas-tree-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 12px rgba(0, 255, 127, 0.4));
+        }
+
+        /* Luces del árbol - parpadeo animado */
+        .tree-light {
+            animation: lightBlink 1.5s infinite ease-in-out;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+        .tree-light.l2 { animation-delay: 0.2s; animation-duration: 1.8s; }
+        .tree-light.l3 { animation-delay: 0.4s; animation-duration: 1.3s; }
+        .tree-light.l4 { animation-delay: 0.6s; animation-duration: 2s; }
+        .tree-light.l5 { animation-delay: 0.1s; animation-duration: 1.6s; }
+        .tree-light.l6 { animation-delay: 0.5s; animation-duration: 1.4s; }
+        .tree-light.l7 { animation-delay: 0.3s; animation-duration: 1.9s; }
+        .tree-light.l8 { animation-delay: 0.7s; animation-duration: 1.2s; }
+        .tree-light.l9 { animation-delay: 0.15s; animation-duration: 1.7s; }
+        .tree-light.l10 { animation-delay: 0.55s; animation-duration: 1.5s; }
+        .tree-light.l11 { animation-delay: 0.35s; animation-duration: 2.1s; }
+        .tree-light.l12 { animation-delay: 0.65s; animation-duration: 1.35s; }
+
+        @keyframes lightBlink {
+            0%, 100% {
+                opacity: 1;
+                filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
+            }
+            50% {
+                opacity: 0.3;
+                filter: drop-shadow(0 0 2px currentColor);
+            }
+        }
+
+        /* Estrella tope del árbol */
+        .tree-star-top {
+            animation: starGlow 2s ease-in-out infinite;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+        @keyframes starGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 6px #ffd700) drop-shadow(0 0 12px #ffae00);
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 24px #ffae00) drop-shadow(0 0 36px #ff6a00);
+                transform: scale(1.1);
+            }
+        }
+
+        /* Adornos - rotación sutil */
+        .tree-ornament {
+            animation: ornamentSway 3s ease-in-out infinite;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+        .tree-ornament.o2 { animation-delay: 0.5s; }
+        .tree-ornament.o3 { animation-delay: 1s; }
+        .tree-ornament.o4 { animation-delay: 1.5s; }
+        .tree-ornament.o5 { animation-delay: 0.8s; }
+        @keyframes ornamentSway {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(2px) rotate(3deg); }
+        }
+
+        /* Tronco del árbol */
+        .tree-trunk {
+            fill: #4a2c1a;
+            stroke: #2a1a0a;
+            stroke-width: 1;
+        }
+
+        /* Etiqueta cyberpunk bajo el árbol */
+        .tree-label {
+            position: relative;
+            margin-top: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--xmas-green-neon);
+            text-shadow: 0 0 8px var(--xmas-green-neon);
+            padding: 4px 10px;
+            border: 1px solid var(--xmas-green-neon);
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 2px;
+            text-transform: uppercase;
+            pointer-events: auto;
+            white-space: nowrap;
+        }
+
+        /* Guirnalda vertical cyberpunk */
+        .tree-cyber-strip {
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                var(--xmas-green-neon) 20%,
+                var(--xmas-red-glow) 50%,
+                var(--xmas-gold) 80%,
+                transparent 100%);
+            opacity: 0.6;
+            animation: stripFlow 3s linear infinite;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+        @keyframes stripFlow {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.3; }
+        }
+
+        @media (max-width: 1100px) {
+            .xmas-tree-column {
+                width: 140px;
+            }
+            .xmas-tree-wrapper {
+                width: 130px;
+                height: 230px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .xmas-tree-column {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 15px 0 0;
+                z-index: 4;
+            }
+            .xmas-tree-wrapper {
+                width: 110px;
+                height: 200px;
+            }
+            .tree-label { font-size: 0.6rem; }
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN --- */
         .nav-header {
             width: 100%; padding: 12px 0; margin-bottom: 15px;
-            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 255, 127, 0.2);
             display: flex; justify-content: space-between; align-items: center;
+            gap: 10px;
         }
         .btn-nav {
-            background: rgba(0, 240, 255, 0.03); 
-            border: 1.5px solid var(--neon-blue); 
+            background: rgba(0, 255, 127, 0.03);
+            border: 1.5px solid var(--xmas-green-neon);
             color: #ffffff;
-            padding: 10px 20px; 
-            font-family: 'Montserrat', sans-serif; 
+            padding: 10px 20px;
+            font-family: 'Montserrat', sans-serif;
             font-weight: 600;
-            font-size: 0.85rem; 
+            font-size: 0.85rem;
             letter-spacing: 0.5px;
             cursor: pointer;
-            text-decoration: none; 
+            text-decoration: none;
             transition: all 0.25s ease;
             text-transform: uppercase;
             border-radius: 4px;
         }
-        .btn-nav:hover { 
-            background: var(--neon-blue); 
+        .btn-nav:hover {
+            background: var(--xmas-green-neon);
             color: #000000;
             font-weight: 800;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6); 
+            box-shadow: 0 0 15px rgba(0, 255, 127, 0.6);
         }
-        .btn-reportar { 
-            border-color: var(--neon-green); 
-            background: rgba(57, 255, 20, 0.03);
+        .btn-reportar {
+            border-color: var(--xmas-red-glow);
+            background: rgba(255, 45, 85, 0.03);
             color: #ffffff;
         }
-        .btn-reportar:hover { 
-            background: var(--neon-green); 
+        .btn-reportar:hover {
+            background: var(--xmas-red-glow);
             color: #000000;
             font-weight: 800;
-            box-shadow: 0 0 15px rgba(57, 255, 20, 0.6); 
+            box-shadow: 0 0 15px rgba(255, 45, 85, 0.6);
         }
 
         /* --- INTERFAZ DE PRODUCTOS Y SIDEBAR --- */
-        .main-layout { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1400px; margin: 0 auto; padding: 15px; align-items: flex-start; }
-        .menu-section { flex: 1 1 60%; width: 100%; }
+        .main-layout {
+            display: flex; flex-wrap: wrap; gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            margin-left: 210px;
+            padding: 15px;
+            align-items: flex-start;
+        }
+        .menu-section { flex: 1 1 60%; width: 100%; min-width: 0; }
 
         .order-sidebar {
             flex: 1 1 30%; min-width: 300px; position: sticky; top: 20px;
-            background: var(--panel-bg); border: 1px solid var(--neon-blue);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1); padding: 20px;
+            background: var(--panel-bg); border: 1px solid var(--xmas-green-neon);
+            box-shadow: 0 0 15px rgba(0, 255, 127, 0.15); padding: 20px;
             height: calc(100vh - 40px); overflow-y: auto; display: flex; flex-direction: column;
             backdrop-filter: blur(5px); transition: transform 0.3s ease; z-index: 100;
         }
         .close-sidebar-btn { display: none; }
 
+        @media (max-width: 1100px) {
+            .main-layout { margin-left: 150px; }
+        }
+
         @media (max-width: 850px) {
-            .main-layout { flex-direction: column; padding: 10px; }
+            .main-layout { flex-direction: column; padding: 10px; margin-left: 0; }
             .order-sidebar {
                 position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-                margin: 0; border: none; z-index: 999; background: rgba(5, 5, 5, 0.95);
+                margin: 0; border: none; z-index: 999; background: rgba(5, 8, 16, 0.95);
                 transform: translateY(110%); padding-bottom: 80px;
             }
             .order-sidebar.active { transform: translateY(0); }
             .close-sidebar-btn {
-                display: block; background: none; border: none; color: var(--neon-red);
+                display: block; background: none; border: none; color: var(--xmas-red-glow);
                 font-family: 'Orbitron'; font-size: 1.2rem; text-align: right; margin-bottom: 10px; cursor: pointer;
             }
         }
 
         .mobile-bottom-bar {
             display: none; position: fixed; bottom: 0; left: 0; width: 100%;
-            background: #000; border-top: 2px solid var(--neon-green); padding: 15px;
+            background: #000; border-top: 2px solid var(--xmas-green-neon); padding: 15px;
             z-index: 500; justify-content: space-between; align-items: center;
-            box-shadow: 0 -5px 20px rgba(57, 255, 20, 0.2); box-sizing: border-box;
+            box-shadow: 0 -5px 20px rgba(0, 255, 127, 0.25); box-sizing: border-box;
         }
         @media (max-width: 850px) { .mobile-bottom-bar.visible { display: flex; } }
 
         .header-mini {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px;
+            gap: 10px; flex-wrap: wrap;
         }
         h1 {
             font-family: 'Orbitron', sans-serif; color: #fff; text-transform: uppercase;
-            text-shadow: 2px 2px 0px var(--neon-purple); margin: 0; font-size: 1.5rem;
+            text-shadow: 2px 2px 0px var(--xmas-red); margin: 0; font-size: 1.5rem;
         }
         .status-badge {
-            font-family: 'Orbitron'; font-size: 0.7rem; color: var(--neon-green);
-            border: 1px solid var(--neon-green); padding: 2px 8px; border-radius: 4px;
+            font-family: 'Orbitron'; font-size: 0.7rem; color: var(--xmas-green-neon);
+            border: 1px solid var(--xmas-green-neon); padding: 2px 8px; border-radius: 4px;
         }
-        .status-badge.offline { color: var(--neon-red); border-color: var(--neon-red); }
+        .status-badge.offline { color: var(--xmas-red-glow); border-color: var(--xmas-red-glow); }
 
         .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; position: relative; z-index: 1; }
-        .card { background: var(--card-bg); border: 1px solid #333; overflow: hidden; position: relative; cursor: pointer; transition: 0.2s; border-radius: 4px; }
+        .card {
+            background: var(--card-bg); border: 1px solid rgba(0, 255, 127, 0.2);
+            overflow: hidden; position: relative; cursor: pointer; transition: 0.2s;
+            border-radius: 4px;
+        }
+        .card:hover { border-color: var(--xmas-green-neon); box-shadow: 0 0 12px rgba(0, 255, 127, 0.3); }
         .card:active { transform: scale(0.96); }
-        .card.selected { border-color: var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple); }
+        .card.selected {
+            border-color: var(--xmas-gold);
+            box-shadow: 0 0 12px var(--xmas-gold), 0 0 20px rgba(255, 215, 0, 0.4);
+        }
 
         .img-container { width: 100%; aspect-ratio: 1 / 1; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .card img { width: 100%; height: 100%; object-fit: contain; }
         .card-info { padding: 10px; border-top: 1px solid #222; }
         .card-title { font-family: 'Orbitron'; font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; }
-        .card-price { color: var(--neon-green); font-size: 1rem; font-weight: bold; }
-        .badge-qty { position: absolute; top: 0; right: 0; background: var(--neon-blue); color: #000; font-weight: bold; padding: 2px 8px; font-size: 0.8rem; z-index: 10; display: none; }
+        .card-price { color: var(--xmas-gold); font-size: 1rem; font-weight: bold; text-shadow: 0 0 6px rgba(255, 215, 0, 0.4); }
+        .badge-qty { position: absolute; top: 0; right: 0; background: var(--xmas-red-glow); color: #fff; font-weight: bold; padding: 2px 8px; font-size: 0.8rem; z-index: 10; display: none; }
 
         .cart-items-container { flex-grow: 1; overflow-y: auto; margin-bottom: 15px; min-height: 150px; }
         .order-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #222; padding: 12px 0; }
         .item-details { flex-grow: 1; padding-right: 10px; }
         .item-name { font-size: 0.95rem; color: #ddd; font-weight: bold; display: block; }
-        .item-price { color: var(--neon-green); font-size: 0.85rem; }
+        .item-price { color: var(--xmas-gold); font-size: 0.85rem; }
         .item-controls { display: flex; align-items: center; gap: 5px; }
         .qty-val { font-family: 'Orbitron'; font-size: 0.9rem; min-width: 20px; text-align: center; }
         .btn-qty { background: #222; border: 1px solid #444; color: #fff; width: 26px; height: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .btn-del { color: var(--neon-red); background: none; border: none; cursor: pointer; font-size: 1.3rem; margin-left: 5px; }
+        .btn-del { color: var(--xmas-red-glow); background: none; border: none; cursor: pointer; font-size: 1.3rem; margin-left: 5px; }
 
         .totals-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 5px; }
-        .total-val-usd { color: var(--neon-green); font-family: 'Orbitron'; font-size: 1.4rem; font-weight: bold; }
+        .total-val-usd { color: var(--xmas-gold); font-family: 'Orbitron'; font-size: 1.4rem; font-weight: bold; text-shadow: 0 0 8px rgba(255, 215, 0, 0.4); }
         .total-val-bs { color: #aaa; font-size: 0.9rem; text-align: right; }
 
         .btn-main {
-            width: 100%; background: var(--neon-blue); color: #000; border: none; padding: 15px; font-family: 'Orbitron'; font-weight: 900; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; margin-top: 15px;
+            width: 100%; background: var(--xmas-green-neon); color: #000; border: none; padding: 15px; font-family: 'Orbitron'; font-weight: 900; font-size: 1.1rem; cursor: pointer; text-transform: uppercase; margin-top: 15px;
             clip-path: polygon(5% 0, 100% 0, 100% 70%, 95% 100%, 0 100%, 0 30%);
         }
         .btn-main:disabled { background: #333; color: #555; clip-path: none; cursor: not-allowed; }
 
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 20px; box-sizing: border-box; }
-        .modal-content { background: #050505; border: 1px solid var(--neon-purple); padding: 25px; width: 100%; max-width: 400px; box-shadow: 0 0 30px rgba(188, 19, 254, 0.3); max-height: 90vh; overflow-y: auto; position: relative; box-sizing: border-box; }
+        .modal-content {
+            background: linear-gradient(180deg, #050810 0%, #0a1a14 100%);
+            border: 1px solid var(--xmas-gold); padding: 25px;
+            width: 100%; max-width: 400px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            max-height: 90vh; overflow-y: auto; position: relative; box-sizing: border-box;
+        }
         .hidden { display: none; }
         input, textarea, select { width: 100%; padding: 12px; margin-bottom: 10px; background: #1a1a1a; border: 1px solid #333; color: #fff; font-family: 'Rajdhani'; box-sizing: border-box; }
-        label { color: var(--neon-blue); font-size: 0.8rem; font-family: 'Orbitron'; display: block; margin-bottom: 5px; }
+        input:focus, textarea:focus, select:focus { border-color: var(--xmas-green-neon); outline: none; box-shadow: 0 0 8px rgba(0, 255, 127, 0.3); }
+        label { color: var(--xmas-gold); font-size: 0.8rem; font-family: 'Orbitron'; display: block; margin-bottom: 5px; }
 
         #success-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; box-sizing: border-box; }
-        .success-text { color: var(--neon-green); font-family: 'Orbitron'; font-size: 2rem; margin-bottom: 10px; text-shadow: 0 0 20px var(--neon-green); }
-        .total-display-big { border: 2px solid var(--neon-blue); padding: 20px; margin: 20px 0; border-radius: 10px; background: rgba(0, 240, 255, 0.05); }
+        .success-text { color: var(--xmas-green-neon); font-family: 'Orbitron'; font-size: 2rem; margin-bottom: 10px; text-shadow: 0 0 20px var(--xmas-green-neon); }
+        .total-display-big { border: 2px solid var(--xmas-gold); padding: 20px; margin: 20px 0; border-radius: 10px; background: rgba(255, 215, 0, 0.05); }
     </style>
 </head>
 <body>
 
     <div id="splash-screen-xdr">
-        <div class="fast-food-silhouettes-orange"></div>
+        <div class="xmas-silhouettes-bg"></div>
         <div class="logo-container-splash">
             <img src="lib_img/logo.png" alt="XDR CG LOGO" class="logo-neon-glow">
-            <h2 style="font-family:'Orbitron'; color:#fff; font-size:1.2rem; letter-spacing:2px; margin-top:15px; text-shadow: 0 0 10px var(--neon-purple)">XDR CAFETERÍA</h2>
+            <h2 style="font-family:'Orbitron'; color:#fff; font-size:1.2rem; letter-spacing:2px; margin-top:15px; text-shadow: 0 0 10px var(--xmas-green-neon)">XDR CAFETERÍA</h2>
             <div class="loading-bar-neon"></div>
         </div>
     </div>
 
-    <div class="menu-background-silhouettes"></div>
+    <div class="xmas-stars-bg"></div>
+    <div class="snowflakes" id="snowflakes"></div>
     <div class="marca-agua-fusion">
         <img src="lib_img/logo.png" class="logo-fusion" onerror="this.style.opacity='0'">
+    </div>
+
+    <!-- ===== LETRERO FELIZ NAVIDAD 2026 ===== -->
+    <div class="xmas-banner">
+        <span class="banner-decor left">❄</span>
+        <h1 class="banner-title">
+            <span class="xmas-word">FELIZ</span>
+            <span class="xmas-word-red">NAVIDAD</span>
+            <span class="xmas-year" data-text="2026">2026</span>
+        </h1>
+        <div class="banner-subtitle">★ XDR CYBER CAFETERÍA ★</div>
+        <span class="banner-decor right">❄</span>
+    </div>
+
+    <!-- ===== ÁRBOL DE NAVIDAD ANIMADO (LADO IZQUIERDO) ===== -->
+    <div class="xmas-tree-column">
+        <div class="xmas-tree-wrapper">
+            <svg class="xmas-tree-svg" viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg">
+                <!-- Estrella tope -->
+                <g class="tree-star-top">
+                    <polygon points="100,15 108,38 132,38 113,52 120,75 100,60 80,75 87,52 68,38 92,38"
+                             fill="#ffd700" stroke="#ffae00" stroke-width="1.5"/>
+                    <polygon points="100,22 106,38 122,38 109,48 114,64 100,54 86,64 91,48 78,38 94,38"
+                             fill="#fff7a0" opacity="0.7"/>
+                </g>
+
+                <!-- Capa 1 (tope) -->
+                <polygon points="100,60 130,110 70,110" fill="#0a6b3b" stroke="#00ff7f" stroke-width="1.2"/>
+                <!-- Capa 2 -->
+                <polygon points="100,95 145,160 55,160" fill="#0a6b3b" stroke="#00ff7f" stroke-width="1.2"/>
+                <!-- Capa 3 -->
+                <polygon points="100,140 165,210 35,210" fill="#0a6b3b" stroke="#00ff7f" stroke-width="1.2"/>
+                <!-- Capa 4 (base) -->
+                <polygon points="100,190 185,275 15,275" fill="#0a6b3b" stroke="#00ff7f" stroke-width="1.2"/>
+
+                <!-- Tronco -->
+                <rect class="tree-trunk" x="85" y="275" width="30" height="35" rx="2"/>
+
+                <!-- Tira cyberpunk vertical -->
+                <line x1="100" y1="60" x2="100" y2="275" stroke="#00f0ff" stroke-width="0.8" opacity="0.5" stroke-dasharray="3,3"/>
+
+                <!-- Luces parpadeantes (multicolor) -->
+                <circle class="tree-light l1" cx="100" cy="75" r="3" fill="#ff2d55" color="#ff2d55"/>
+                <circle class="tree-light l2" cx="85" cy="105" r="2.5" fill="#00ff7f" color="#00ff7f"/>
+                <circle class="tree-light l3" cx="115" cy="105" r="2.5" fill="#ffd700" color="#ffd700"/>
+                <circle class="tree-light l4" cx="75" cy="135" r="2.5" fill="#00f0ff" color="#00f0ff"/>
+                <circle class="tree-light l5" cx="100" cy="125" r="2.5" fill="#bc13fe" color="#bc13fe"/>
+                <circle class="tree-light l6" cx="125" cy="135" r="2.5" fill="#ff2d55" color="#ff2d55"/>
+                <circle class="tree-light l7" cx="65" cy="175" r="2.8" fill="#ffd700" color="#ffd700"/>
+                <circle class="tree-light l8" cx="90" cy="170" r="2.8" fill="#00ff7f" color="#00ff7f"/>
+                <circle class="tree-light l9" cx="110" cy="170" r="2.8" fill="#ff2d55" color="#ff2d55"/>
+                <circle class="tree-light l10" cx="135" cy="175" r="2.8" fill="#00f0ff" color="#00f0ff"/>
+                <circle class="tree-light l11" cx="55" cy="225" r="3" fill="#bc13fe" color="#bc13fe"/>
+                <circle class="tree-light l12" cx="80" cy="220" r="3" fill="#ffd700" color="#ffd700"/>
+                <circle class="tree-light l3" cx="100" cy="215" r="3" fill="#00ff7f" color="#00ff7f"/>
+                <circle class="tree-light l4" cx="120" cy="220" r="3" fill="#ff2d55" color="#ff2d55"/>
+                <circle class="tree-light l6" cx="145" cy="225" r="3" fill="#00f0ff" color="#00f0ff"/>
+                <circle class="tree-light l8" cx="40" cy="260" r="3" fill="#00ff7f" color="#00ff7f"/>
+                <circle class="tree-light l9" cx="70" cy="255" r="3" fill="#ffd700" color="#ffd700"/>
+                <circle class="tree-light l1" cx="100" cy="250" r="3" fill="#ff2d55" color="#ff2d55"/>
+                <circle class="tree-light l5" cx="130" cy="255" r="3" fill="#bc13fe" color="#bc13fe"/>
+                <circle class="tree-light l2" cx="160" cy="260" r="3" fill="#00f0ff" color="#00f0ff"/>
+
+                <!-- Adornos (esferas decorativas) -->
+                <circle class="tree-ornament o1" cx="88" cy="150" r="4.5" fill="#ff2d55" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o2" cx="112" cy="155" r="4.5" fill="#ffd700" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o3" cx="78" cy="200" r="5" fill="#00ff7f" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o4" cx="100" cy="195" r="5" fill="#bc13fe" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o5" cx="122" cy="200" r="5" fill="#ff6a00" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o1" cx="65" cy="250" r="5.5" fill="#ffd700" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o3" cx="100" cy="245" r="5.5" fill="#ff2d55" stroke="#fff" stroke-width="0.8"/>
+                <circle class="tree-ornament o5" cx="135" cy="250" r="5.5" fill="#00ff7f" stroke="#fff" stroke-width="0.8"/>
+
+                <!-- Brillos pequeños -->
+                <g opacity="0.8">
+                    <circle cx="95" cy="90" r="1" fill="#fff"/>
+                    <circle cx="108" cy="115" r="1" fill="#fff"/>
+                    <circle cx="82" cy="180" r="1" fill="#fff"/>
+                    <circle cx="118" cy="180" r="1" fill="#fff"/>
+                    <circle cx="90" cy="235" r="1" fill="#fff"/>
+                    <circle cx="112" cy="235" r="1" fill="#fff"/>
+                </g>
+
+                <!-- Regalos en la base -->
+                <rect x="40" y="310" width="22" height="18" fill="#ff2d55" stroke="#fff" stroke-width="0.6"/>
+                <line x1="51" y1="310" x2="51" y2="328" stroke="#ffd700" stroke-width="1.2"/>
+                <line x1="40" y1="319" x2="62" y2="319" stroke="#ffd700" stroke-width="1.2"/>
+
+                <rect x="138" y="305" width="26" height="23" fill="#00ff7f" stroke="#fff" stroke-width="0.6"/>
+                <line x1="151" y1="305" x2="151" y2="328" stroke="#ffd700" stroke-width="1.2"/>
+                <line x1="138" y1="316" x2="164" y2="316" stroke="#ffd700" stroke-width="1.2"/>
+            </svg>
+            <div class="tree-cyber-strip"></div>
+        </div>
+        <div class="tree-label">★ XMAS ZONE ★</div>
     </div>
 
     <div class="main-layout">
@@ -272,7 +801,7 @@
             <a href="index.html" class="btn-nav">⬅ Volver</a>
             <button onclick="abrirModalBusqueda()" class="btn-nav btn-reportar">Reportar Pago 💳</button>
         </div>
-        
+
         <div class="menu-section">
             <div class="header-mini">
                 <div>
@@ -292,7 +821,7 @@
 
         <aside class="order-sidebar" id="sidebar">
             <button class="close-sidebar-btn" onclick="toggleMobileCart()">✖ CERRAR</button>
-            <div style="font-family: 'Orbitron'; color: var(--neon-blue); text-align: center; margin-bottom: 15px;">TU CARRITO</div>
+            <div style="font-family: 'Orbitron'; color: var(--xmas-green-neon); text-align: center; margin-bottom: 15px;">🎄 TU CARRITO 🎄</div>
             <div id="cart-items-container" class="cart-items-container">
                 <div style="color:#444; text-align:center; margin-top:20px; font-style:italic;">Tu carrito está vacío</div>
             </div>
@@ -313,14 +842,14 @@
     <div id="mobile-bottom-bar" class="mobile-bottom-bar" onclick="toggleMobileCart()">
         <div>
             <div style="font-size:0.8rem; color:#888;">TOTAL A PAGAR</div>
-            <div id="mobile-total-usd" style="color:var(--neon-green); font-family:'Orbitron'; font-weight:bold; font-size:1.2rem;">$0.00</div>
+            <div id="mobile-total-usd" style="color:var(--xmas-green-neon); font-family:'Orbitron'; font-weight:bold; font-size:1.2rem;">$0.00</div>
         </div>
-        <button style="background:var(--neon-blue); border:none; padding:8px 15px; font-weight:bold; font-family:'Orbitron'; border-radius:4px;">VER ORDEN 🛒</button>
+        <button style="background:var(--xmas-green-neon); border:none; padding:8px 15px; font-weight:bold; font-family:'Orbitron'; border-radius:4px;">VER ORDEN 🛒</button>
     </div>
 
     <div id="modal-compra" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--neon-purple); font-family:'Orbitron'; margin-top:0;">DATOS DE PEDIDO</h3>
+            <h3 style="color:var(--xmas-gold); font-family:'Orbitron'; margin-top:0;">🎅 DATOS DE PEDIDO 🎅</h3>
             <label>NOMBRE COMPLETO</label>
             <input type="text" id="cli_nombre">
             <div style="display:flex; gap:10px;">
@@ -340,14 +869,14 @@
                 <option value="Punto">PUNTO DE VENTA (En Tienda)</option>
                 <option value="Divisas">DIVISAS (Efectivo)</option>
             </select>
-            <button class="btn-main" style="background:var(--neon-green);" onclick="confirmarYEnviar()">CONFIRMAR PEDIDO</button>
+            <button class="btn-main" style="background:var(--xmas-gold);" onclick="confirmarYEnviar()">CONFIRMAR PEDIDO</button>
             <button onclick="cerrarModal('modal-compra')" style="width:100%; background:transparent; border:none; color:#666; margin-top:10px; cursor:pointer; padding:10px;">CANCELAR</button>
         </div>
     </div>
 
     <div id="modal-busqueda" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--neon-green); font-family:'Orbitron'; margin-top:0;">REPORTAR PAGO</h3>
+            <h3 style="color:var(--xmas-green-neon); font-family:'Orbitron'; margin-top:0;">REPORTAR PAGO</h3>
             <input type="number" id="search_cedula" placeholder="Cédula de Identidad">
             <button class="btn-main" onclick="buscarPedido()">BUSCAR PEDIDO</button>
             <button onclick="cerrarModal('modal-busqueda')" style="width:100%; background:transparent; border:none; color:#666; margin-top:10px; cursor:pointer;">CERRAR</button>
@@ -356,10 +885,10 @@
 
     <div id="modal-pago" class="modal">
         <div class="modal-content">
-            <h3 style="color:var(--neon-green); font-family:'Orbitron'; margin-top:0;">DETALLES DEL PAGO</h3>
+            <h3 style="color:var(--xmas-green-neon); font-family:'Orbitron'; margin-top:0;">DETALLES DEL PAGO</h3>
             <div style="background:#111; padding:10px; border:1px solid #333; margin-bottom:15px;">
                 <div style="color:#888; font-size:0.8rem;">TOTAL A PAGAR:</div>
-                <div id="pay_monto_bs" style="color:var(--neon-green); font-size:1.5rem; font-weight:bold;">Bs 0.00</div>
+                <div id="pay_monto_bs" style="color:var(--xmas-gold); font-size:1.5rem; font-weight:bold;">Bs 0.00</div>
                 <div id="pay_monto_usd" style="color:#666; font-size:0.9rem;">$0.00</div>
             </div>
             <input type="hidden" id="pay_order_key">
@@ -379,10 +908,32 @@
         <div id="success-message" style="color:#fff; font-family:'Rajdhani'; font-size:1.2rem; margin-bottom:20px;"></div>
         <div class="total-display-big" id="success-amounts">
             <div style="color:#888; font-size:0.9rem;">MONTO PENDIENTE</div>
-            <div id="final-amount-bs" style="color:var(--neon-green); font-size:2rem; font-weight:bold; font-family:'Orbitron'">Bs 0.00</div>
+            <div id="final-amount-bs" style="color:var(--xmas-gold); font-size:2rem; font-weight:bold; font-family:'Orbitron'">Bs 0.00</div>
         </div>
         <button onclick="location.reload()" style="margin-top:30px; background:#333; color:#fff; border:1px solid #555; padding:10px 20px; cursor:pointer;">VOLVER AL INICIO</button>
     </div>
+
+    <script>
+        // Generar copos de nieve cayendo
+        (function() {
+            const container = document.getElementById('snowflakes');
+            const flakes = ['❄', '❅', '❆', '✦', '✧', '•'];
+            const count = window.innerWidth < 850 ? 18 : 35;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                const size = Math.random() * 14 + 8;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = size + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                flake.style.color = Math.random() > 0.7 ? '#ffd700' : '#ffffff';
+                container.appendChild(flake);
+            }
+        })();
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -445,9 +996,9 @@
         };
 
         window.restarItem = (id) => {
-            if (carrito[id] > 0) { 
-                carrito[id]--; if(carrito[id]===0) delete carrito[id]; 
-                updateCardVisuals(id); actualizarSidebar(); 
+            if (carrito[id] > 0) {
+                carrito[id]--; if(carrito[id]===0) delete carrito[id];
+                updateCardVisuals(id); actualizarSidebar();
             }
         };
 
@@ -524,11 +1075,11 @@
             const dateObj = new Date();
             const dateStr = `${String(dateObj.getDate()).padStart(2,'0')}${String(dateObj.getMonth()+1).padStart(2,'0')}${String(dateObj.getFullYear()).slice(-2)}`;
             const orderId = `${dateStr}${String(Math.floor(Math.random() * 999) + 1).padStart(3,'0')}`;
-            
+
             const totals = actualizarSidebar();
             const itemsStr = [];
             for (let [id, qty] of Object.entries(carrito)) itemsStr.push(`${qty}x ${menuData[id].nombre}`);
-            
+
             try {
                 const doc = new jsPDF({ orientation: "p", unit: "mm", format: [80, 150] });
                 doc.setFont("courier", "bold"); doc.text("XDR CAFETERIA", 40, 10, {align:"center"});
@@ -540,7 +1091,7 @@
             await push(ref(db, 'pedidos'), {
                 id_pedido: orderId, cliente: nombre, cedula, telefono: tlf, tipo_entrega: entrega, direccion, items: itemsStr, monto: totals.usd, monto_bs: totals.bs, metodo_pago_inicial: metodo, estado: "pendiente", origen: "WEB", timestamp: Date.now()
             });
-            
+
             document.getElementById('modal-compra').style.display = 'none';
             document.getElementById('success-overlay').style.display = 'flex';
             document.getElementById('success-message').innerText = "Pedido en espera de aprobación.";
