@@ -17,7 +17,6 @@
             font-family: 'Montserrat', sans-serif;
             color: #ffffff;
             min-height: 100vh;
-            /* Fondo estilo Vice City: degradado oscuro con malla de neón sutil */
             background: 
                 linear-gradient(rgba(20, 5, 40, 0.85), rgba(40, 10, 60, 0.9)),
                 repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 0, 127, 0.03) 2px, rgba(255, 0, 127, 0.03) 4px),
@@ -100,7 +99,7 @@
             margin: 0 auto;
             padding: 40px 20px;
             display: grid;
-            grid-template-columns: 1fr 350px; /* Estaciones a la izquierda, panel de reserva a la derecha */
+            grid-template-columns: 1fr 350px;
             gap: 40px;
         }
 
@@ -203,7 +202,7 @@
 
         .reservation-box {
             background: rgba(10, 5, 20, 0.8);
-            border: 3px solid transparent; /* Para el efecto RGB */
+            border: 3px solid transparent;
             border-radius: 16px;
             padding: 30px 20px;
             text-align: center;
@@ -275,13 +274,13 @@
         /* Responsive */
         @media (max-width: 900px) {
             main {
-                grid-template-columns: 1fr; /* Apilar en móviles */
+                grid-template-columns: 1fr;
             }
 
             .reservation-panel {
                 position: relative;
                 top: 0;
-                order: -1; /* Poner el panel de reserva arriba en móviles si se desea, o quitar 'order' para que vaya abajo */
+                order: -1;
                 margin-bottom: 30px;
             }
 
@@ -326,7 +325,7 @@
                     <ul>
                         <li>Resolución 4K HDR Nativo</li>
                         <li>Controles DualSense Hápticos</li>
-                        <li>FIFA / COD / Mortal Kombat</li>
+                        <li>FIFA 26 / COD / Mortal Kombat</li>
                         <li>Pantallas 50" UHD</li>
                     </ul>
                 </div>
@@ -336,7 +335,7 @@
                     <ul>
                         <li>Game Pass Ultimate</li>
                         <li>Rendimiento Next-Gen</li>
-                        <li>Halo / Forza Horizon</li>
+                        <li>FIFA 26</li>
                         <li>Controles Ergonómicos</li>
                     </ul>
                 </div>
@@ -363,9 +362,8 @@
                     <ul>
                         <li>GTA VI (Demo Experience)</li>
                         <li>Call of Duty: Black Ops 6</li>
-                        <li>FIFA 25 / EA Sports FC</li>
+                        <li>FIFA 26</li>
                         <li>Mortal Kombat 1</li>
-                        <li>Forza Horizon 5</li>
                     </ul>
                 </div>
             </div>
