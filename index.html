@@ -4,272 +4,192 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XDR | BIENVENIDO</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* --- ESTILOS BASE --- */
-        :root {
-            --neon-cyan: #00f0ff; 
-            --neon-magenta: #ff00ff; 
-            --neon-green: #39ff14;
-            --neon-yellow: #ffe600;
-            --bg-black: #050505;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            background-color: var(--bg-black); color: #fff; 
-            font-family: 'Rajdhani', sans-serif; overflow-x: hidden; 
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* --- 1. INTRO SCREEN (SPLASH SCREEN) --- */
-        #intro-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: #000; z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
-            transition: transform 0.8s ease-in-out;
-            padding: 20px;
-            overflow: hidden;
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* URL convertida a raw para que funcione como fondo */
+            background: linear-gradient(rgba(15, 10, 30, 0.7), rgba(30, 10, 40, 0.8)), 
+                        url('https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/gtaviwelcome.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
         }
 
-        /* CAPA DE FONDO COMPLETO (Imagen bienvenida.jpg) */
-        #intro-bg-container {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 1; background: #000;
-        }
-        #intro-bg-image {
-            width: 100%; height: 100%; object-fit: cover;
-            opacity: 0.35; /* Suave para dar profundidad y que resalten las letras */
+        /* Animaciones estilo GTA VI */
+        @keyframes neonGlow {
+            0% { text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f, 0 0 20px #ff007f; }
+            100% { text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 40px #00f0ff, 0 0 80px #00f0ff; }
         }
 
-        /* CUADRO DE VIDEO CENTRAL (Ocupa el 30% de la pantalla) */
-        .video-teaser-box {
-            position: relative; z-index: 2;
-            width: 30vw; height: 30vw; /* Cuadrado responsivo basado en el ancho de pantalla */
-            max-width: 400px; max-height: 400px; /* Límites para pantallas muy grandes */
-            min-width: 250px; min-height: 250px; /* Límites para teléfonos móviles */
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 25px var(--neon-cyan);
-            background: #000; overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-            animation: pulse-border 4s infinite alternate;
-        }
-        #intro-video {
-            width: 100%; height: 100%; object-fit: cover;
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* TEXTO Y LOGO CENTRAL */
-        .intro-center {
-            position: relative; z-index: 2; text-align: center;
-        }
-        .glitch-welcome {
-            font-family: 'Orbitron'; font-size: 4.5rem; font-weight: 900;
-            color: #fff; position: relative;
-            animation: glitch-main 1s infinite alternate; margin-bottom: 10px;
-        }
-        .loading-bar {
-            width: 300px; height: 4px; background: #222; margin: 20px auto 0 auto;
-            position: relative; overflow: hidden; border-radius: 2px;
-        }
-        .loading-fill {
-            height: 100%; background: var(--neon-cyan); width: 0%;
-            animation: load 3.5s ease-in-out forwards;
-            box-shadow: 0 0 15px var(--neon-cyan);
+        @keyframes pulseBorder {
+            0% { box-shadow: 0 0 5px #ff007f, inset 0 0 5px #ff007f; }
+            50% { box-shadow: 0 0 20px #00f0ff, inset 0 0 10px #00f0ff; }
+            100% { box-shadow: 0 0 5px #ff007f, inset 0 0 5px #ff007f; }
         }
 
-        /* ICONOS DE LA INTRO */
-        .intro-icons-row {
-            position: relative; z-index: 2; display: flex; gap: 40px; perspective: 1000px;
-        }
-        .intro-icons-row i {
-            font-size: 2.5rem; animation: rotateIcon 4s infinite linear;
-        }
-
-        /* COLORES E ICONOS PERSONALIZADOS MUNDIAL/GAMER */
-        .fa-desktop { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
-        .fa-playstation { color: #00419c; text-shadow: 0 0 20px #00419c; animation-delay: 0.1s; }
-        .fa-xbox { color: #107c10; text-shadow: 0 0 20px #107c10; animation-delay: 0.2s; }
-        .fa-nintendo-switch { color: #e60012; text-shadow: 0 0 20px #e60012; animation-delay: 0.3s; }
-        .fa-futbol { color: var(--neon-yellow); text-shadow: 0 0 20px var(--neon-yellow); animation-delay: 0.4s; }
-        .fa-trophy { color: #ffd700; text-shadow: 0 0 25px #ffd700; animation-delay: 0.5s; }
-        .fa-print { color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); animation-delay: 0.6s; }
-        .fa-masks-theater { color: var(--neon-magenta); text-shadow: 0 0 15px var(--neon-magenta); animation-delay: 0.7s; }
-
-        /* ANIMACIONES */
-        @keyframes rotateIcon {
-            0% { transform: rotateY(0deg); opacity: 0.8; }
-            50% { opacity: 1; transform: scale(1.1) rotateY(180deg); }
-            100% { transform: rotateY(360deg); opacity: 0.8; }
-        }
-        @keyframes load { 0% {width: 0%;} 100% {width: 100%;} }
-        @keyframes glitch-main {
-            0% { text-shadow: 2px 0 var(--neon-magenta), -2px 0 var(--neon-cyan); }
-            100% { text-shadow: -2px 0 var(--neon-magenta), 2px 0 var(--neon-cyan); }
-        }
-        @keyframes pulse-border {
-            0% { border-color: var(--neon-cyan); box-shadow: 0 0 20px var(--neon-cyan); }
-            50% { border-color: var(--neon-yellow); box-shadow: 0 0 30px var(--neon-yellow); }
-            100% { border-color: var(--neon-magenta); box-shadow: 0 0 20px var(--neon-magenta); }
-        }
-        .intro-hidden { transform: translateY(-100%); }
-
-        /* --- 2. SITIO WEB PRINCIPAL --- */
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: -1; pointer-events: none; background-size: 100% 2px, 3px 100%;
-        }
-
-        nav {
-            position: fixed; top: 0; width: 100%; z-index: 2000;
-            background: rgba(0,0,0,0.9); border-bottom: 2px solid var(--neon-cyan);
-            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+        /* Header y Navegación */
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff007f;
+            animation: slideUpFade 0.8s ease-out;
         }
+
         .logo {
-            font-family: 'Orbitron'; font-weight: 900; font-size: 1.8rem;
-            color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan);
-            cursor: pointer; text-decoration: none;
-        }
-        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-        .glitch-btn {
-            background: none; border: 1px solid transparent; color: #fff; font-family: 'Orbitron';
-            font-size: 0.8rem; cursor: pointer; padding: 10px;
-            text-transform: uppercase; transition: 0.2s; text-decoration: none;
-        }
-        .glitch-btn:hover {
-            color: var(--neon-magenta); text-shadow: 2px 0 var(--neon-cyan);
-            border-color: var(--neon-magenta); background: rgba(255, 0, 255, 0.1);
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ff007f, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
         }
 
-        /* HERO CONTAINER */
-        .hero-container {
-            height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center;
-            padding: 20px;
-        }
-        .hero-title {
-            font-family: 'Orbitron'; font-size: 4rem; color: #fff;
-            text-shadow: 0 0 30px var(--neon-cyan); margin-bottom: 10px;
-            animation: fadeIn 1.5s ease;
-        }
-        .hero-sub {
-            color: var(--neon-green); font-size: 1.5rem; letter-spacing: 5px;
-            margin-bottom: 40px; animation: fadeIn 2s ease;
-        }
-        .cta-btn {
-            padding: 15px 40px; font-size: 1.2rem; background: transparent;
-            border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
-            font-family: 'Orbitron'; text-decoration: none; font-weight: bold;
-            transition: 0.3s; animation: pulse 2s infinite;
-        }
-        .cta-btn:hover {
-            background: var(--neon-cyan); color: #000; box-shadow: 0 0 40px var(--neon-cyan);
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        @keyframes pulse { 0% {box-shadow: 0 0 10px var(--neon-cyan);} 50% {box-shadow: 0 0 25px var(--neon-cyan);} 100% {box-shadow: 0 0 10px var(--neon-cyan);} }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
 
-        /* RESPONSIVE */
-        @media (max-width: 850px) {
-            nav { flex-direction: column; gap: 10px; position: relative; }
-            .nav-links { justify-content: center; }
-            .hero-title { font-size: 2.5rem; }
-            .glitch-welcome { font-size: 2.5rem; }
-            .video-teaser-box { width: 45vw; height: 45vw; }
-            .intro-icons-row { gap: 15px; flex-wrap: wrap; justify-content: center; }
-            .intro-icons-row i { font-size: 1.8rem; }
+        nav a:hover {
+            color: #00f0ff;
+            border-color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Contenido Principal */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .gta-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            animation: slideUpFade 1s ease-out 0.3s both, neonGlow 3s ease-in-out infinite alternate;
+        }
+
+        .gta-subtitle {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            animation: slideUpFade 1s ease-out 0.6s both;
+        }
+
+        .enter-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff007f, #9d00ff);
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            letter-spacing: 3px;
+            animation: slideUpFade 1s ease-out 0.9s both, pulseBorder 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #00f0ff, #9d00ff);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            .gta-title {
+                font-size: 2.5rem;
+            }
+            
+            .gta-subtitle {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div id="intro-screen">
-        
-        <div id="intro-bg-container">
-            <img id="intro-bg-image" src="lib_img/bienvenida.jpg" alt="">
-        </div>
+    <header>
+        <div class="logo">XDR CYBER ARENA</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">XDR</a></li>
+                <li><a href="zona_gamer.html">ZONA GAMER</a></li>
+                <li><a href="tecnico.html">TÉCNICO GEEK</a></li>
+                <li><a href="cafeteria.html">CAFETERÍA</a></li>
+                <li><a href="anime.html">ANIME</a></li>
+                <li><a href="papeleria.html">PAPELERÍA</a></li>
+                <li><a href="eventos.html">EVENTOS & RESERVACIONES</a></li>
+                <li><a href="galeria.html">GALERÍA</a></li>
+                <li><a href="ubicacion.html">UBICACIÓN</a></li>
+            </ul>
+        </nav>
+    </header>
 
-        <div class="intro-icons-row top-icons">
-            <i class="fa-solid fa-desktop"></i>
-            <i class="fa-brands fa-playstation"></i>
-            <i class="fa-brands fa-xbox"></i>
-            <i class="fa-brands fa-nintendo-switch"></i>
-        </div>
-
-        <div class="video-teaser-box" id="teaser-box">
-            <video id="intro-video" autoplay muted loop playsinline>
-                <source src="lib_img/bienvenida.mp4" type="video/mp4">
-            </video>
-        </div>
-
-        <div class="intro-center">
-            <h1 class="glitch-welcome">XDR CYBER ARENA</h1>
-            <div style="font-family:'Orbitron'; color:var(--neon-green); margin-top:10px; letter-spacing:2px; font-weight: bold;">MODO MUNDIAL ACTIVO</div>
-            <div class="loading-bar"><div class="loading-fill"></div></div>
-        </div>
-
-        <div class="intro-icons-row bottom-icons">
-            <i class="fa-solid fa-futbol"></i>
-            <i class="fa-solid fa-trophy"></i>
-            <i class="fa-solid fa-print"></i>
-            <i class="fa-solid fa-masks-theater"></i>
-        </div>
-    </div>
-
-    <nav>
-        <a href="index.html" class="logo">XDR</a>
-        <div class="nav-links">
-            <a href="zona_gamer.html" class="glitch-btn">ZONA GAMER</a>
-            <a href="tecnico.html" class="glitch-btn">TÉCNICO GEEK</a>
-            <a href="cafeteria.html" class="glitch-btn">CAFETERÍA</a>
-            <a href="anime.html" class="glitch-btn">ANIME</a>
-            <a href="papeleria.html" class="glitch-btn">PAPELERÍA</a>
-            <a href="eventos.html" class="glitch-btn">EVENTOS & RESERVACIONES</a>
-            <a href="galeria.html" class="glitch-btn">GALERÍA</a>
-            <a href="ubicacion.html" class="glitch-btn">UBICACIÓN</a>
-        </div>
-    </nav>
-
-    <div class="scanlines"></div>
-
-    <div class="hero-container">
-        <h1 class="hero-title">BIENVENIDO A LA ZONA</h1>
-        <p class="hero-sub">LA EXPERIENCIA GAMER DEFINITIVA</p>
-        <a href="zona_gamer.html" class="cta-btn">ENTRAR</a>
-    </div>
-
-    <script>
-        window.addEventListener('load', () => {
-            const intro = document.getElementById('intro-screen');
-            const video = document.getElementById('intro-video');
-            const teaserBox = document.getElementById('teaser-box');
-            const bgImage = document.getElementById('intro-bg-image');
-
-            // Control de Fallbacks si los archivos en lib_img no existen:
-            // Si el video falla o no está, se esconde el cuadro del 30% limpiamente
-            video.onerror = () => {
-                teaserBox.style.display = 'none';
-            };
-
-            // Si la imagen de fondo falla o no está, se oculta dejando el fondo negro por defecto
-            bgImage.onerror = () => {
-                bgImage.style.display = 'none';
-            };
-
-            // Control de Sesión para no aburrir al usuario cada vez que regresa al index
-            if (sessionStorage.getItem('xdr_intro_visto')) {
-                intro.style.display = 'none';
-            } else {
-                setTimeout(() => {
-                    intro.classList.add('intro-hidden');
-                    sessionStorage.setItem('xdr_intro_visto', 'true');
-                }, 3500); // Duración sincronizada con la barra de carga
-            }
-        });
-    </script>
+    <main>
+        <h1 class="gta-title">BIENVENIDO A LA ZONA</h1>
+        <p class="gta-subtitle">LA EXPERIENCIA GAMER DEFINITIVA</p>
+        <a href="zona_gamer.html" class="enter-btn">ENTRAR</a>
+    </main>
 
 </body>
 </html>
