@@ -4,217 +4,350 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XDR | TÉCNICO GEEK</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Anton&display=swap" rel="stylesheet">
     <style>
-        /* --- ESTILOS BASE --- */
-        :root {
-            --neon-cyan: #00f0ff; 
-            --neon-magenta: #ff00ff; 
-            --neon-green: #39ff14;
-            --neon-yellow: #f3f315;
-            --bg-black: #050505;
-            --card-bg: rgba(20, 20, 20, 0.85);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            background-color: var(--bg-black); color: #fff; 
-            font-family: 'Rajdhani', sans-serif; overflow-x: hidden; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* FONDO SCANLINES */
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: -1; pointer-events: none; background-size: 100% 2px, 3px 100%;
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            background: 
+                linear-gradient(rgba(20, 5, 40, 0.85), rgba(40, 10, 60, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 0, 127, 0.03) 2px, rgba(255, 0, 127, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 2px, rgba(0, 240, 255, 0.03) 4px),
+                url('https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/gtaviwelcome.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
         }
 
-        /* NAVEGACIÓN */
-        nav {
-            position: fixed; top: 0; width: 100%; z-index: 2000;
-            background: rgba(0,0,0,0.95); border-bottom: 2px solid var(--neon-cyan);
-            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rgbBorder {
+            0% { border-color: #ff007f; box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.2); }
+            33% { border-color: #00f0ff; box-shadow: 0 0 15px #00f0ff, inset 0 0 10px rgba(0, 240, 255, 0.2); }
+            66% { border-color: #ff9e00; box-shadow: 0 0 15px #ff9e00, inset 0 0 10px rgba(255, 158, 0, 0.2); }
+            100% { border-color: #ff007f; box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.2); }
+        }
+
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f, 0 0 40px #ff007f; }
+            20%, 24%, 55% { text-shadow: none; }
+        }
+
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff007f;
+            animation: slideDown 0.8s ease-out;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            font-family: 'Orbitron'; font-weight: 900; font-size: 1.8rem;
-            color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan);
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #00f0ff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            color: #ffffff;
             text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border: 1px solid #00f0ff;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
         }
 
-        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
-
-        .glitch-btn {
-            background: none; border: 1px solid transparent; color: #fff; font-family: 'Orbitron';
-            font-size: 0.8rem; cursor: pointer; padding: 8px 12px;
-            text-transform: uppercase; transition: 0.2s; text-decoration: none;
+        .back-btn:hover {
+            background: #00f0ff;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
         }
 
-        .glitch-btn:hover, .glitch-btn.active {
-            color: var(--neon-green); text-shadow: 2px 0 var(--neon-green);
-            border-color: var(--neon-green); background: rgba(57, 255, 20, 0.1);
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
         }
 
-        /* --- CONTENIDO PRINCIPAL --- */
-        .main-container {
-            padding: 120px 20px 50px 20px;
-            max-width: 1200px; margin: 0 auto;
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideUp 1s ease-out 0.2s both;
         }
 
-        .section-header { text-align: center; margin-bottom: 50px; animation: fadeIn 1s ease; }
-
-        .page-title {
-            font-family: 'Orbitron'; font-size: 3.5rem; color: #fff;
-            text-shadow: 0 0 15px var(--neon-magenta); text-transform: uppercase;
+        .hero h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff, #ff007f, #9d00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 0px 15px rgba(255, 0, 127, 0.5));
+            line-height: 1.1;
         }
 
-        .page-subtitle {
-            color: var(--neon-cyan); font-size: 1.2rem; letter-spacing: 4px; margin-top: 10px;
+        .hero p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
         }
 
-        /* GRID DE SERVICIOS */
+        /* Sección de Servicios */
+        .services-section {
+            margin-bottom: 60px;
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00f0ff;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
         }
 
-        /* TARJETAS DE SERVICIO */
         .service-card {
-            background: var(--card-bg); border: 1px solid #333; padding: 30px;
-            position: relative; overflow: hidden; transition: 0.3s ease;
+            background: rgba(20, 10, 40, 0.6);
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .service-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-            background: var(--neon-cyan); transform: scaleX(0); transform-origin: left; transition: 0.4s;
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff007f, #00f0ff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
         }
 
         .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(0, 240, 255, 0.15);
-            border-color: var(--neon-cyan);
-        }
-        .service-card:hover::before { transform: scaleX(1); }
-
-        .card-icon { font-size: 3rem; color: var(--neon-magenta); margin-bottom: 20px; }
-        
-        .card-title {
-            font-family: 'Orbitron'; font-size: 1.6rem; margin-bottom: 15px;
-            color: var(--neon-green); border-bottom: 1px solid #333; padding-bottom: 10px;
+            transform: translateY(-8px);
+            border-color: #00f0ff;
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
         }
 
-        .service-list { list-style: none; }
-        
-        .service-list li {
-            padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
-            font-size: 1.1rem; display: flex; align-items: center;
+        .service-card:hover::before {
+            transform: scaleX(1);
         }
 
-        .service-list li i {
-            margin-right: 12px; color: var(--neon-cyan); font-size: 1rem; width: 20px; text-align: center;
+        .service-card h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
         }
 
-        /* SECCIÓN EXTRA INFERIOR */
-        .info-box {
-            margin-top: 50px; background: rgba(0,0,0,0.6); border: 1px solid var(--neon-magenta);
-            padding: 30px; text-align: center;
+        .service-card ul {
+            list-style: none;
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .service-card ul li::before {
+            content: '▹';
+            color: #ff007f;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            animation: slideUp 1s ease-out 0.6s both;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: rgba(10, 5, 20, 0.8);
+            border: 3px solid transparent;
+            border-radius: 16px;
+            padding: 40px 30px;
+            backdrop-filter: blur(12px);
+            animation: rgbBorder 4s linear infinite;
+        }
+
+        .cta-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-text {
+            color: #e0e0e0;
+            font-size: 1rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
         }
 
         .cta-btn {
-            display: inline-block; padding: 15px 50px; margin-top: 20px;
-            background: transparent; border: 2px solid var(--neon-green); color: var(--neon-green);
-            font-family: 'Orbitron'; font-weight: bold; text-decoration: none;
-            text-transform: uppercase; letter-spacing: 2px; transition: 0.3s;
+            display: inline-block;
+            padding: 18px 50px;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff007f, #9d00ff);
+            border-radius: 8px;
+            transition: all 0.3s ease;
         }
+
         .cta-btn:hover {
-            background: var(--neon-green); color: #000; box-shadow: 0 0 30px var(--neon-green);
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #00f0ff, #ff007f);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
 
-        /* RESPONSIVE */
-        @media (max-width: 850px) {
-            nav { flex-direction: column; gap: 10px; }
-            .page-title { font-size: 2.5rem; }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .cta-box {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="index.html" class="logo">XDR</a>
-        <div class="nav-links">
-            <a href="index.html" class="glitch-btn">INICIO</a>
-            <a href="zona_gamer.html" class="glitch-btn">ZONA GAMER</a>
-            <a href="tecnico.html" class="glitch-btn active">TÉCNICO GEEK</a>
-            <a href="cafeteria.html" class="glitch-btn">CAFETERÍA</a>
-            <a href="ubicacion.html" class="glitch-btn">UBICACIÓN</a>
-        </div>
-    </nav>
+    <header>
+        <div class="logo">XDR TÉCNICO GEEK</div>
+        <a href="index.html" class="back-btn">← VOLVER AL MENU</a>
+    </header>
 
-    <div class="scanlines"></div>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <h1>SERVICIOS TÉCNICOS</h1>
+            <p>PROGRAMACIÓN & SOPORTE GAMER</p>
+        </section>
 
-    <div class="main-container">
-        <div class="section-header">
-            <h1 class="page-title">SERVICIOS TÉCNICOS</h1>
-            <div class="page-subtitle">PROGRAMACIÓN & SOPORTE GAMER</div>
-        </div>
+        <!-- Servicios -->
+        <section class="services-section">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>PROGRAMACIÓN Y SISTEMAS</h3>
+                    <ul>
+                        <li>Programación de PC / Windows</li>
+                        <li>Programación de PlayStation</li>
+                        <li>Programación de Xbox</li>
+                        <li>Programación de Nintendo</li>
+                        <li>Actualización de BIOS/Firmware</li>
+                    </ul>
+                </div>
 
-        <div class="services-grid">
-            
-            <div class="service-card">
-                <i class="fa-solid fa-code card-icon"></i>
-                <h3 class="card-title">PROGRAMACIÓN Y SISTEMAS</h3>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-desktop"></i> Programación de PC / Windows</li>
-                    <li><i class="fa-brands fa-playstation"></i> Programación de PlayStation</li>
-                    <li><i class="fa-brands fa-xbox"></i> Programación de Xbox</li>
-                    <li><i class="fa-solid fa-gamepad"></i> Programación de Nintendo</li>
-                    <li><i class="fa-solid fa-microchip"></i> Actualización de BIOS/Firmware</li>
-                </ul>
+                <div class="service-card">
+                    <h3>INSTALACIÓN DE JUEGOS</h3>
+                    <ul>
+                        <li>Juegos para PC (Steam/Epic/Jack)</li>
+                        <li>Catálogo Completo PlayStation</li>
+                        <li>Catálogo Completo Xbox</li>
+                        <li>Catálogo Nintendo Switch</li>
+                        <li>Instalación de Emuladores Retro</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>SOPORTE DE HARDWARE</h3>
+                    <ul>
+                        <li>Mantenimiento Preventivo (Limpieza)</li>
+                        <li>Cambio de Pasta Térmica</li>
+                        <li>Instalación de SSD y RAM</li>
+                        <li>Reparación de Puertos de Carga/HDMI</li>
+                        <li>Reparación de Mandos (Drift/Botones)</li>
+                    </ul>
+                </div>
             </div>
+        </section>
 
-            <div class="service-card" style="border-color: var(--neon-magenta);">
-                <i class="fa-solid fa-compact-disc card-icon" style="color: var(--neon-cyan);"></i>
-                <h3 class="card-title" style="color: var(--neon-magenta);">INSTALACIÓN DE JUEGOS</h3>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-download"></i> Juegos para PC (Steam/Epic/Jack)</li>
-                    <li><i class="fa-solid fa-gamepad"></i> Catálogo Completo PlayStation</li>
-                    <li><i class="fa-solid fa-gamepad"></i> Catálogo Completo Xbox</li>
-                    <li><i class="fa-solid fa-gamepad"></i> Catálogo Nintendo Switch</li>
-                    <li><i class="fa-solid fa-ghost"></i> Instalación de Emuladores Retro</li>
-                </ul>
+        <!-- CTA -->
+        <section class="cta-section">
+            <div class="cta-box">
+                <h2 class="cta-title">¿LISTO PARA OPTIMIZAR TU EQUIPO?</h2>
+                <p class="cta-text">Trae tu consola o PC y la dejamos lista para la batalla.</p>
+                <a href="https://wa.me/TU_NUMERO" class="cta-btn">COTIZAR AHORA</a>
             </div>
-
-            <div class="service-card">
-                <i class="fa-solid fa-screwdriver-wrench card-icon" style="color: var(--neon-green);"></i>
-                <h3 class="card-title" style="color: var(--neon-cyan);">SOPORTE DE HARDWARE</h3>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-broom"></i> Mantenimiento Preventivo (Limpieza)</li>
-                    <li><i class="fa-solid fa-thermometer-half"></i> Cambio de Pasta Térmica</li>
-                    <li><i class="fa-solid fa-memory"></i> Instalación de SSD y RAM</li>
-                    <li><i class="fa-solid fa-plug"></i> Reparación de Puertos de Carga/HDMI</li>
-                    <li><i class="fa-solid fa-wrench"></i> Reparación de Mandos (Drift/Botones)</li>
-                </ul>
-            </div>
-
-        </div>
-
-        <div class="info-box">
-            <h2 style="font-family: 'Orbitron'; color: #fff; margin-bottom: 10px;">¿LISTO PARA OPTIMIZAR TU EQUIPO?</h2>
-            <p style="color: #ccc; margin-bottom: 20px;">Trae tu consola o PC y la dejamos lista para la batalla.</p>
-            
-            <a href="https://wa.me/TU_NUMERO" class="cta-btn">
-                <i class="fa-brands fa-whatsapp"></i> COTIZAR AHORA
-            </a>
-        </div>
-
-    </div>
+        </section>
+    </main>
 
 </body>
 </html>
