@@ -1,138 +1,281 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XDR | ANIME STORE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Anton&display=swap" rel="stylesheet">
     <style>
-        /* --- ESTILOS BASE --- */
-        :root {
-            --neon-cyan: #00f0ff; --neon-magenta: #ff00ff; --neon-green: #39ff14;
-            --neon-red: #ff003c; --neon-purple: #bc13fe; --bg-black: #050505;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-black); color: #fff; font-family: 'Rajdhani', sans-serif; overflow-x: hidden; padding-bottom: 80px; }
-
-        .scanlines {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: -1; background-size: 100% 2px, 3px 100%; pointer-events: none;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        /* NAVEGACIÓN */
-        nav {
-            background: rgba(0,0,0,0.9); border-bottom: 1px solid var(--neon-purple);
-            padding: 15px; display: flex; justify-content: space-between; align-items: center;
-            position: sticky; top: 0; z-index: 100; backdrop-filter: blur(5px);
-        }
-        .logo { font-family: 'Orbitron'; font-weight: 900; color: var(--neon-purple); text-decoration: none; font-size: 1.5rem; text-shadow: 0 0 10px var(--neon-purple); }
-        .back-btn { color: #fff; text-decoration: none; font-family: 'Orbitron'; font-size: 0.9rem; border: 1px solid #333; padding: 5px 15px; transition: 0.3s; }
-        .back-btn:hover { border-color: var(--neon-purple); color: var(--neon-purple); }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
-
-        /* BANNER */
-        .anime-banner {
-            width: 100%; height: 250px;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1578632292335-df3abbb0d586?q=80&w=1200') center/cover;
-            display: flex; align-items: center; justify-content: center; flex-direction: column;
-            border: 2px solid var(--neon-purple); margin-bottom: 40px; text-align: center;
-        }
-        .banner-title { font-family: 'Orbitron'; font-size: 3rem; color: #fff; text-shadow: 0 0 20px var(--neon-purple); }
-        .banner-sub { color: var(--neon-cyan); letter-spacing: 3px; font-size: 1.2rem; }
-
-        /* CATEGORÍAS */
-        .hardware-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px; margin-bottom: 50px;
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            background: 
+                linear-gradient(rgba(20, 5, 40, 0.85), rgba(40, 10, 60, 0.9)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 0, 127, 0.03) 2px, rgba(255, 0, 127, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 240, 255, 0.03) 2px, rgba(0, 240, 255, 0.03) 4px),
+                url('https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/gtaviwelcome.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
         }
 
-        .card {
-            background: #111; border: 1px solid #333; padding: 20px;
-            position: relative; overflow: hidden; transition: 0.3s;
-            border-bottom: 4px solid var(--neon-purple); display: flex; flex-direction: column;
-        }
-        .card:hover { transform: translateY(-5px); border-color: var(--neon-cyan); box-shadow: 0 0 20px rgba(188, 19, 254, 0.3); }
-        
-        .icon-box {
-            width: 100%; height: 100px; background: rgba(188, 19, 254, 0.1); margin-bottom: 15px;
-            display: flex; align-items: center; justify-content: center; border: 1px dashed #555;
-            font-size: 3rem; color: var(--neon-purple);
-        }
-        
-        .card h3 { font-family: 'Orbitron'; margin-bottom: 10px; color: #fff; font-size: 1.3rem; }
-        .card ul { list-style: none; color: #aaa; padding-left: 5px; }
-        .card ul li { margin-bottom: 8px; border-left: 3px solid var(--neon-purple); padding-left: 10px; font-size: 0.95rem; }
-
-        /* GALERÍA DE NOVEDADES (AL FINAL) */
-        .gallery-section {
-            margin-top: 50px;
-            border-top: 1px solid #333;
-            padding-top: 30px;
-        }
-        .gallery-title { font-family: 'Orbitron'; text-align: center; color: var(--neon-purple); margin-bottom: 20px; font-size: 1.8rem; }
-        
-        .anime-gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px;
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        .anime-item {
-            height: 220px; background: #080808; border: 1px solid #333;
-            overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;
-        }
-        .anime-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.4s; }
-        .anime-item:hover img { transform: scale(1.1); }
-
-        /* ESTILO GLITCH PARA ICONOS DE ERROR */
-        .glitch-fallback {
-            font-size: 4rem; color: #333;
-            text-shadow: 2px 0 var(--neon-red), -2px 0 var(--neon-cyan);
-            animation: glitch-anim 0.3s infinite;
-        }
-        @keyframes glitch-anim {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* WHATSAPP BUTTON */
-        .btn-whatsapp {
-            display: block; width: 100%; max-width: 400px; margin: 40px auto;
-            text-align: center; padding: 15px;
-            background: transparent; border: 2px solid #25D366; color: #25D366;
-            font-family: 'Orbitron'; font-size: 1.2rem; text-decoration: none;
-            font-weight: bold; transition: 0.3s;
+        @keyframes rgbBorder {
+            0% { border-color: #ff007f; box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.2); }
+            33% { border-color: #00f0ff; box-shadow: 0 0 15px #00f0ff, inset 0 0 10px rgba(0, 240, 255, 0.2); }
+            66% { border-color: #ff9e00; box-shadow: 0 0 15px #ff9e00, inset 0 0 10px rgba(255, 158, 0, 0.2); }
+            100% { border-color: #ff007f; box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.2); }
         }
-        .btn-whatsapp:hover { background: #25D366; color: #000; box-shadow: 0 0 20px #25D366; }
 
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ff007f;
+            animation: slideDown 0.8s ease-out;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #00f0ff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .back-btn {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border: 1px solid #00f0ff;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .back-btn:hover {
+            background: #00f0ff;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        .hero h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #ff007f, #9d00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 0px 15px rgba(255, 0, 127, 0.5));
+            line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.3rem;
+            color: #00f0ff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+            animation: slideUp 1s ease-out 0.4s both;
+        }
+
+        .product-card {
+            background: rgba(20, 10, 40, 0.6);
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff007f, #00f0ff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #00f0ff;
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.6rem;
+            color: #ff9e00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 158, 0, 0.5);
+        }
+
+        .product-card ul {
+            list-style: none;
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .product-card ul li::before {
+            content: '▹';
+            color: #ff007f;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            animation: slideUp 1s ease-out 0.6s both;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: rgba(10, 5, 20, 0.8);
+            border: 3px solid transparent;
+            border-radius: 16px;
+            padding: 35px 25px;
+            backdrop-filter: blur(12px);
+            animation: rgbBorder 4s linear infinite;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(45deg, #ff007f, #9d00ff);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #00f0ff, #ff007f);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
+        }
+
+        .news-section {
+            text-align: center;
+            animation: slideUp 1s ease-out 0.8s both;
+        }
+
+        .news-section h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .news-section p {
+            color: #00f0ff;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="scanlines"></div>
+    <header>
+        <div class="logo">XDR ANIME</div>
+        <a href="index.html" class="back-btn">← VOLVER AL MENU</a>
+    </header>
 
-    <nav>
-        <a href="index.html" class="logo">XDR ANIME</a>
-        <a href="index.html" class="back-btn">VOLVER AL MENU</a>
-    </nav>
+    <main>
+        <section class="hero">
+            <h1>OTAKU ZONE</h1>
+            <h2>FIGURAS • MANGA • APPAREL</h2>
+        </section>
 
-    <div class="container">
-        <div class="anime-banner">
-            <div class="banner-title">OTAKU ZONE</div>
-            <div class="banner-sub">FIGURAS • MANGA • APPAREL</div>
-        </div>
-
-        <div class="hardware-grid">
-            
-            <div class="card">
-                <div class="icon-box"><i class="fas fa-user-ninja"></i></div>
+        <div class="products-grid">
+            <div class="product-card">
                 <h3>FIGURAS</h3>
                 <ul>
                     <li>Funko Pop (Ediciones Especiales)</li>
@@ -141,9 +284,8 @@
                     <li>Estatuas de Resina</li>
                 </ul>
             </div>
-            
-            <div class="card">
-                <div class="icon-box"><i class="fas fa-book-open"></i></div>
+
+            <div class="product-card">
                 <h3>MANGA & CÓMICS</h3>
                 <ul>
                     <li>Shonen (Naruto, Demon Slayer)</li>
@@ -152,9 +294,8 @@
                     <li>Novelas Ligeras</li>
                 </ul>
             </div>
-            
-            <div class="card">
-                <div class="icon-box"><i class="fas fa-tshirt"></i></div>
+
+            <div class="product-card">
                 <h3>ROPA & ACCESORIOS</h3>
                 <ul>
                     <li>Franelas y Hoodies Estampados</li>
@@ -165,65 +306,17 @@
             </div>
         </div>
 
-        <a href="https://wa.me/584123914757?text=Hola%20XDR,%20quiero%20saber%20precio%20y%20disponibilidad%20de%20productos%20Anime." target="_blank" class="btn-whatsapp">
-            <i class="fab fa-whatsapp"></i> CONSULTAR DISPONIBILIDAD
-        </a>
-
-        <div class="gallery-section">
-            <div class="gallery-title">NOVEDADES EN TIENDA</div>
-            <div id="anime-gallery" class="anime-gallery-grid">
-                <div style="color:#666; text-align:center; width:100%;">Cargando...</div>
+        <section class="cta-section">
+            <div class="cta-box">
+                <a href="https://wa.me/584123914757?text=Hola%20XDR,%20quiero%20saber%20precio%20y%20disponibilidad%20de%20productos%20Anime." class="whatsapp-btn">CONSULTAR DISPONIBILIDAD</a>
             </div>
-        </div>
+        </section>
 
-    </div>
-
-    <script>
-        // CONFIGURACIÓN DE FOTOS
-        // Debes subir las fotos a la carpeta: lib_img/anime/
-        const fotosAnime = [
-            "figura_naruto.jpg",
-            "manga_berserk.jpg",
-            "katana_zoro.jpg",
-            "stand_funkos.jpg",
-            "camisa_akatsuki.jpg"
-        ];
-
-        // RENDERIZADO
-        const container = document.getElementById('anime-gallery');
-        container.innerHTML = "";
-
-        // Iconos para el efecto glitch (fallback)
-        const fallbackIcons = ["fa-ghost", "fa-robot", "fa-dragon", "fa-book-skull", "fa-eye"];
-
-        if(fotosAnime.length === 0) {
-            container.innerHTML = "<p style='text-align:center; color:#555;'>No hay fotos nuevas hoy.</p>";
-        } else {
-            fotosAnime.forEach((foto, i) => {
-                const item = document.createElement('div');
-                item.className = 'anime-item';
-                
-                // Imagen con manejador de error incorporado
-                const img = document.createElement('img');
-                img.src = `lib_img/anime/${foto}`;
-                img.alt = "Anime Item";
-                
-                // SI LA IMAGEN FALLA (NO EXISTE):
-                img.onerror = function() {
-                    this.style.display = 'none'; // Ocultar imagen rota
-                    
-                    // Elegir un icono al azar para el glitch
-                    const randomIcon = fallbackIcons[Math.floor(Math.random() * fallbackIcons.length)];
-                    
-                    // Insertar icono glitch
-                    item.innerHTML = `<i class="fas ${randomIcon} glitch-fallback"></i>`;
-                };
-
-                item.appendChild(img);
-                container.appendChild(item);
-            });
-        }
-    </script>
+        <section class="news-section">
+            <h3>NOVEDADES EN TIENDA</h3>
+            <p>Cargando...</p>
+        </section>
+    </main>
 
 </body>
 </html>
