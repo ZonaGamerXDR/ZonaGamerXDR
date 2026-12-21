@@ -49,6 +49,11 @@
             20%, 24%, 55% { text-shadow: none; }
         }
 
+        @keyframes imgFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
         /* Header */
         header {
             padding: 20px 40px;
@@ -168,6 +173,40 @@
 
         .station-card:hover::before {
             transform: scaleX(1);
+        }
+
+        /* Contenedor de imagen estilo GTA VI */
+        .station-img {
+            width: 100%;
+            height: 180px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed rgba(0, 240, 255, 0.4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .station-img img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 12px rgba(255, 0, 127, 0.5));
+            animation: imgFloat 4s ease-in-out infinite;
+            transition: all 0.4s ease;
+        }
+
+        .station-card:hover .station-img {
+            border-color: #ff007f;
+            background: rgba(255, 0, 127, 0.08);
+        }
+
+        .station-card:hover .station-img img {
+            filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.8));
+            transform: scale(1.08);
         }
 
         .station-card h3 {
@@ -311,6 +350,9 @@
             
             <div class="stations-grid">
                 <div class="station-card">
+                    <div class="station-img">
+                        <img src="https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/icon_pc.png" alt="PC Gamer">
+                    </div>
                     <h3>PC GAMER</h3>
                     <ul>
                         <li>Gráficas de alto rendimiento</li>
@@ -321,6 +363,9 @@
                 </div>
 
                 <div class="station-card">
+                    <div class="station-img">
+                        <img src="https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/icon_ps5.png" alt="PlayStation 5">
+                    </div>
                     <h3>PLAYSTATION 5</h3>
                     <ul>
                         <li>Resolución 4K HDR Nativo</li>
@@ -331,6 +376,9 @@
                 </div>
 
                 <div class="station-card">
+                    <div class="station-img">
+                        <img src="https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/icon_xbox.png" alt="Xbox Series">
+                    </div>
                     <h3>XBOX SERIES</h3>
                     <ul>
                         <li>Game Pass Ultimate</li>
@@ -341,6 +389,9 @@
                 </div>
 
                 <div class="station-card">
+                    <div class="station-img">
+                        <img src="https://raw.githubusercontent.com/ZonaGamerXDR/ZonaGamerXDR/main/lib_img/icon_nintendo.png" alt="Nintendo Switch">
+                    </div>
                     <h3>NINTENDO SWITCH</h3>
                     <ul>
                         <li>Mario Kart 8 Deluxe</li>
