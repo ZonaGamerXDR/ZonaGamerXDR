@@ -42,6 +42,11 @@
             100% { border-color: #ff007f; box-shadow: 0 0 15px #ff007f, inset 0 0 10px rgba(255, 0, 127, 0.2); }
         }
 
+        @keyframes mapGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 127, 0.5), 0 0 40px rgba(157, 0, 255, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.6), 0 0 60px rgba(255, 0, 127, 0.4); }
+        }
+
         header {
             padding: 20px 40px;
             display: flex;
@@ -93,7 +98,7 @@
 
         .hero {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
             animation: slideUp 1s ease-out 0.2s both;
         }
 
@@ -119,12 +124,59 @@
             text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
         }
 
+        /* MAPA EMBEBIDO - Estilo GTA VI */
+        .map-container {
+            margin-bottom: 40px;
+            animation: slideUp 1s ease-out 0.3s both;
+        }
+
+        .map-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 4px;
+            background: linear-gradient(45deg, #ff007f, #00f0ff, #9d00ff, #ff9e00);
+            background-size: 300% 300%;
+            animation: mapGlow 4s ease-in-out infinite;
+        }
+
+        .map-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 12px;
+            filter: saturate(1.2) contrast(1.1);
+        }
+
+        .map-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 2px solid #ff007f;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.8);
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        .map-label::before {
+            content: '📍 ';
+        }
+
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
             margin-bottom: 40px;
-            animation: slideUp 1s ease-out 0.4s both;
+            animation: slideUp 1s ease-out 0.5s both;
         }
 
         .info-card {
@@ -185,7 +237,7 @@
         }
 
         .contact-section {
-            animation: slideUp 1s ease-out 0.6s both;
+            animation: slideUp 1s ease-out 0.7s both;
             max-width: 500px;
             margin: 0 auto;
         }
@@ -218,6 +270,7 @@
             font-weight: 700;
             margin-bottom: 20px;
             letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
         }
 
         .whatsapp-btn {
@@ -254,6 +307,15 @@
             .hero h2 {
                 font-size: 1.4rem;
             }
+
+            .map-wrapper iframe {
+                height: 300px;
+            }
+
+            .map-label {
+                font-size: 0.9rem;
+                padding: 8px 14px;
+            }
         }
     </style>
 </head>
@@ -268,6 +330,19 @@
         <section class="hero">
             <h1>CONTÁCTANOS</h1>
             <h2>ENCUÉNTRANOS</h2>
+        </section>
+
+        <!-- MAPA EMBEBIDO DE GOOGLE MAPS -->
+        <section class="map-container">
+            <div class="map-wrapper">
+                <div class="map-label">XDR ZONA GAMER</div>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3924.5!2d-66.95!3d10.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAv.+Diez+De+Marzo%2C+La+Guaira!5e0!3m2!1ses!2sve!4v1700000000000!5m2!1ses!2sve"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
         </section>
 
         <div class="info-grid">
